@@ -61,3 +61,8 @@ outputs/
 
 *.tmp
 *.temp
+
+# ==============================
+# Large / external datasets
+# ==============================
+data/eagle/

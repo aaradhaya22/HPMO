@@ -1,0 +1,41 @@
+import os
+import sys
+
+PROJECT_ROOT = os.path.dirname(
+    os.path.dirname(os.path.abspath(__file__))
+)
+sys.path.insert(0, PROJECT_ROOT)
+
+from simulator.workload.loader import WorkloadLoader
+from simulator.core.simulator import Simulator
+from simulator.evaluation.metrics import calculate_metrics
+from simulator.policies.prediction.predicted_memory import PredictedMemoryPolicy
+
+
+DATA_PATH = "data/synthetic/jobs_with_predictions.csv"
+
+
+def main():
+    loader = WorkloadLoader(DATA_PATH)
+    jobs = loader.load()
+
+    print(f"Loaded {len(jobs)} jobs.")
+
+    policy = PredictedMemoryPolicy()
+    simulator = Simulator(policy)
+
+    results = simulator.run(jobs)
+    metrics = calculate_metrics(results)
+
+    print()
+    print("=== Prediction-Based Allocation ===")
+
+    for name, value in metrics.items():
+        if isinstance(value, float):
+            print(f"{name}: {value:.2f}")
+        else:
+            print(f"{name}: {value}")
+
+
+if __name__ == "__main__":
+    main()
