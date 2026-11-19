@@ -7,8 +7,8 @@ model = ChatGoogleGenerativeAI(
     model="gemini-3.8-flash"
 )
 
-message = "What is the definition of artificial intelligence?"
+message = "What is the definition of artificial intelligence? in one paragraph"
 
 response = model.invoke(message)
 
-print(response.content)
+print(response.text)
