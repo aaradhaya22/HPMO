@@ -1,0 +1,23 @@
+# LangChain
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+
+# Google Gemini
+langchain-google-genai
+google-genai
+
+# RAG / Vector Database
+chromadb
+faiss-cpu
+
+# Document loaders
+pypdf
+python-docx
+
+# Environment variables
+python-dotenv
+
+# Useful utilities
+tiktoken
